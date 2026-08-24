@@ -1,0 +1,328 @@
+// Domínio: Billing, Pricing and Support (peso oficial ~12%)
+// 24 questões originais, rascunho técnico (review_status: draft).
+// Cobertura: planos de suporte, modelos de precificação, ferramentas de gestão
+// de custo, estrutura de billing/Free Tier/Compute Optimizer.
+
+const D = 'billing-support';
+
+export const BILLING_SUPPORT = [
+  // --- Planos de suporte (6) ---
+  {
+    id: 'bs001', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'easy',
+    question: 'Qual plano de suporte da AWS é o único a incluir um Technical Account Manager (TAM) dedicado?',
+    alternatives: [
+      { key: 'A', text: 'Basic' },
+      { key: 'B', text: 'Developer' },
+      { key: 'C', text: 'Business' },
+      { key: 'D', text: 'Enterprise' },
+    ],
+    correct_answer: 'D',
+    explanation: 'O plano Enterprise inclui um TAM dedicado, focado em orientação estratégica e operacional contínua. Os demais planos não incluem esse recurso.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs002', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'easy',
+    question: 'O plano de suporte Basic da AWS inclui:',
+    alternatives: [
+      { key: 'A', text: 'Suporte técnico 24/7 por telefone' },
+      { key: 'B', text: 'Acesso à documentação, fóruns, e suporte para questões de conta e billing, sem suporte técnico dedicado' },
+      { key: 'C', text: 'Um Technical Account Manager dedicado' },
+      { key: 'D', text: 'Acesso completo a todas as verificações do Trusted Advisor' },
+    ],
+    correct_answer: 'B',
+    explanation: 'O plano Basic (incluído gratuitamente em toda conta) oferece acesso a documentação, fóruns e suporte relacionado a conta/billing, mas não inclui suporte técnico dedicado — isso começa no plano Developer.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs003', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'medium',
+    question: 'Uma startup em fase de testes, com equipe pequena, precisa de suporte técnico por e-mail em horário comercial, mas não tem orçamento para um plano mais caro. Qual plano é mais adequado?',
+    alternatives: [
+      { key: 'A', text: 'Basic' },
+      { key: 'B', text: 'Developer' },
+      { key: 'C', text: 'Business' },
+      { key: 'D', text: 'Enterprise' },
+    ],
+    correct_answer: 'B',
+    explanation: 'O plano Developer é voltado para quem está testando ou fazendo desenvolvimento inicial na AWS, oferecendo suporte técnico por e-mail em horário comercial, a um custo menor que Business ou Enterprise.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs004', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'medium',
+    question: 'Uma empresa com cargas de trabalho de produção precisa de suporte 24/7 por telefone, chat e e-mail, além de acesso completo às verificações do Trusted Advisor. Qual é o plano mínimo que atende a esse requisito?',
+    alternatives: [
+      { key: 'A', text: 'Basic' },
+      { key: 'B', text: 'Developer' },
+      { key: 'C', text: 'Business' },
+      { key: 'D', text: 'Nenhum plano oferece isso' },
+    ],
+    correct_answer: 'C',
+    explanation: 'O plano Business oferece suporte 24/7 por telefone, chat e e-mail, além de acesso completo às verificações do Trusted Advisor — recursos não disponíveis nos planos Basic ou Developer.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs005', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'medium',
+    question: 'O tempo de resposta garantido para casos críticos (produção fora do ar) é mais rápido em qual plano de suporte?',
+    alternatives: [
+      { key: 'A', text: 'Basic' },
+      { key: 'B', text: 'Developer' },
+      { key: 'C', text: 'Business' },
+      { key: 'D', text: 'Enterprise (com o menor tempo de resposta garantido entre todos os planos)' },
+    ],
+    correct_answer: 'D',
+    explanation: 'O plano Enterprise oferece o menor tempo de resposta garantido para casos críticos de negócio, refletindo o nível mais alto de suporte disponível na AWS.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs006', certification: 'clf-c02', exam_domain: D, topic: 'Planos de suporte', aws_service: 'AWS Support', difficulty: 'medium',
+    question: 'Todos os planos de suporte pagos da AWS (Developer, Business, Enterprise) têm em comum:',
+    alternatives: [
+      { key: 'A', text: 'Incluem suporte técnico além do suporte apenas de conta/billing oferecido no plano Basic' },
+      { key: 'B', text: 'Todos incluem um TAM dedicado' },
+      { key: 'C', text: 'Todos têm exatamente o mesmo tempo de resposta' },
+      { key: 'D', text: 'Nenhum deles inclui acesso ao Trusted Advisor' },
+    ],
+    correct_answer: 'A',
+    explanation: 'Diferente do plano Basic (gratuito, sem suporte técnico dedicado), todos os planos pagos oferecem algum nível de suporte técnico, com diferenças em tempo de resposta, canais disponíveis e recursos adicionais como TAM (só no Enterprise).',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+
+  // --- Modelos de precificação (8) ---
+  {
+    id: 'bs007', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'easy',
+    question: 'O modelo de precificação On-Demand do EC2 é caracterizado por:',
+    alternatives: [
+      { key: 'A', text: 'Exigir compromisso de longo prazo com desconto' },
+      { key: 'B', text: 'Pagar por hora ou segundo de uso, sem compromissos de longo prazo, com maior flexibilidade e maior custo unitário' },
+      { key: 'C', text: 'Ser interrompível a qualquer momento pela AWS' },
+      { key: 'D', text: 'Exigir hardware dedicado obrigatoriamente' },
+    ],
+    correct_answer: 'B',
+    explanation: 'On-Demand oferece máxima flexibilidade, sem compromisso de longo prazo, mas com o maior custo unitário entre os modelos de precificação de instância — pagando apenas pelo tempo efetivamente usado.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs008', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'medium',
+    question: 'Reserved Instances no EC2 oferecem desconto significativo em troca de:',
+    alternatives: [
+      { key: 'A', text: 'Nenhum compromisso, sendo idênticas ao On-Demand' },
+      { key: 'B', text: 'Um compromisso de uso por um período de 1 ou 3 anos' },
+      { key: 'C', text: 'Aceitar interrupções a qualquer momento pela AWS' },
+      { key: 'D', text: 'Usar exclusivamente hardware físico dedicado' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Reserved Instances exigem compromisso de 1 ou 3 anos em troca de desconto significativo comparado ao On-Demand, sendo adequadas para cargas de trabalho estáveis e previsíveis.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs009', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'medium',
+    question: 'Spot Instances no EC2 são mais adequadas para:',
+    alternatives: [
+      { key: 'A', text: 'Cargas de trabalho críticas que não podem ser interrompidas em nenhuma hipótese' },
+      { key: 'B', text: 'Cargas de trabalho tolerantes a interrupção, como processamento em lote, renderização ou análise de big data, com grande desconto' },
+      { key: 'C', text: 'Bancos de dados de produção primários' },
+      { key: 'D', text: 'Servidores web que atendem tráfego constante 24/7' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Spot Instances usam capacidade ociosa da AWS com desconto significativo, mas podem ser interrompidas com pouco aviso — adequadas para cargas tolerantes a interrupção, não para sistemas críticos de produção contínua.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs010', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'medium',
+    question: 'Savings Plans, comparados a Reserved Instances, oferecem qual vantagem principal?',
+    alternatives: [
+      { key: 'A', text: 'Nenhuma vantagem, são idênticos' },
+      { key: 'B', text: 'Mais flexibilidade: o desconto se aplica com base no compromisso de gasto por hora, independentemente do tipo de instância ou família usada' },
+      { key: 'C', text: 'Savings Plans não exigem nenhum compromisso' },
+      { key: 'D', text: 'Savings Plans só funcionam para armazenamento S3' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Savings Plans oferecem desconto baseado em um compromisso de gasto (USD/hora) por um período, aplicável de forma flexível entre diferentes tipos de instância e regiões, ao contrário das Reserved Instances, mais atreladas a um tipo específico de instância.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs011', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'hard',
+    question: 'Uma carga de trabalho de compliance exige que a instância rode em hardware físico dedicado a um único cliente, sem compartilhamento com outros clientes AWS. Qual opção de compra atende esse requisito?',
+    alternatives: [
+      { key: 'A', text: 'On-Demand padrão' },
+      { key: 'B', text: 'Dedicated Hosts' },
+      { key: 'C', text: 'Spot Instances' },
+      { key: 'D', text: 'Savings Plans padrão' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Dedicated Hosts fornecem um servidor físico dedicado inteiramente a um único cliente, útil para requisitos de conformidade ou licenciamento de software que exigem isolamento total de hardware. As demais opções não garantem esse nível de isolamento físico.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs012', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'S3', difficulty: 'medium',
+    question: 'No modelo de precificação do Amazon S3, o custo é determinado principalmente por:',
+    alternatives: [
+      { key: 'A', text: 'Volume de dados armazenado, número de requisições e volume de dados transferidos para fora da AWS' },
+      { key: 'B', text: 'Apenas o número de buckets criados' },
+      { key: 'C', text: 'Apenas o tempo que a conta existe' },
+      { key: 'D', text: 'Um valor fixo mensal, independentemente do uso' },
+    ],
+    correct_answer: 'A',
+    explanation: 'O custo do S3 é baseado principalmente em volume de armazenamento, número e tipo de requisições (GET, PUT, etc.) e transferência de dados de saída (data transfer out) — não em número de buckets ou tempo de existência da conta.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs013', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'N/A', difficulty: 'medium',
+    question: 'Em geral, na AWS, a transferência de dados de ENTRADA (data transfer in) para a maioria dos serviços é:',
+    alternatives: [
+      { key: 'A', text: 'Sempre cobrada com valores altos' },
+      { key: 'B', text: 'Geralmente gratuita, enquanto a transferência de SAÍDA (data transfer out) costuma ser cobrada' },
+      { key: 'C', text: 'Cobrada apenas para clientes Enterprise' },
+      { key: 'D', text: 'Sempre mais cara que a transferência de saída' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Como regra geral na AWS, dados que entram na infraestrutura (data transfer in) geralmente não são cobrados, enquanto dados que saem para a internet (data transfer out) costumam ter custo — um padrão relevante para estimar despesas.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs014', certification: 'clf-c02', exam_domain: D, topic: 'Modelos de precificação', aws_service: 'EC2', difficulty: 'hard',
+    question: 'Uma empresa precisa rodar um job de renderização de vídeo que pode ser pausado e retomado sem problema, buscando o menor custo possível, sem garantia de disponibilidade contínua. A opção de compra mais econômica é:',
+    alternatives: [
+      { key: 'A', text: 'On-Demand' },
+      { key: 'B', text: 'Reserved Instances' },
+      { key: 'C', text: 'Spot Instances' },
+      { key: 'D', text: 'Dedicated Hosts' },
+    ],
+    correct_answer: 'C',
+    explanation: 'Spot Instances oferecem o maior desconto entre as opções, ideal para cargas tolerantes a interrupção como renderização em lote. Reserved (B) e Dedicated Hosts (D) exigem compromisso e não seriam o mais econômico para essa carga esporádica.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+
+  // --- Ferramentas de gestão de custo (6) ---
+  {
+    id: 'bs015', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'Cost Explorer', difficulty: 'medium',
+    question: 'O AWS Cost Explorer permite:',
+    alternatives: [
+      { key: 'A', text: 'Visualizar, analisar e prever padrões de gastos na conta AWS ao longo do tempo' },
+      { key: 'B', text: 'Executar código sem servidor' },
+      { key: 'C', text: 'Gerenciar permissões de IAM' },
+      { key: 'D', text: 'Fazer backup de bancos de dados' },
+    ],
+    correct_answer: 'A',
+    explanation: 'Cost Explorer oferece visualizações e relatórios sobre padrões históricos de gastos e uso, além de previsões de custo futuro, ajudando a identificar tendências e oportunidades de otimização.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs016', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'AWS Budgets', difficulty: 'medium',
+    question: 'O AWS Budgets é usado para:',
+    alternatives: [
+      { key: 'A', text: 'Definir limites de gasto ou uso personalizados e receber alertas quando esses limites forem atingidos ou previstos de serem excedidos' },
+      { key: 'B', text: 'Bloquear automaticamente todos os recursos da conta quando o orçamento é excedido' },
+      { key: 'C', text: 'Substituir a fatura mensal da AWS' },
+      { key: 'D', text: 'Gerenciar apenas o uso de armazenamento S3' },
+    ],
+    correct_answer: 'A',
+    explanation: 'AWS Budgets permite configurar orçamentos personalizados (de custo ou uso) e receber alertas automáticos quando os limites são atingidos ou previstos de serem excedidos, sem bloquear recursos automaticamente por padrão.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs017', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'Pricing Calculator', difficulty: 'medium',
+    question: 'O AWS Pricing Calculator é útil para:',
+    alternatives: [
+      { key: 'A', text: 'Estimar o custo de uma arquitetura AWS antes de implantá-la, sem precisar ter uma conta ativa com uso real' },
+      { key: 'B', text: 'Analisar gastos já realizados no passado' },
+      { key: 'C', text: 'Gerenciar usuários e permissões' },
+      { key: 'D', text: 'Substituir o Cost Explorer completamente' },
+    ],
+    correct_answer: 'A',
+    explanation: 'O Pricing Calculator permite modelar e estimar o custo de uma arquitetura AWS antes mesmo de implantá-la, útil para planejamento e propostas — diferente do Cost Explorer, que analisa gastos já realizados.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs018', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'Cost and Usage Report', difficulty: 'hard',
+    question: 'O AWS Cost and Usage Report (CUR) se diferencia do Cost Explorer porque:',
+    alternatives: [
+      { key: 'A', text: 'O CUR fornece o conjunto de dados mais detalhado e granular sobre custo e uso, exportável para análise externa (ex: Athena, BI tools)' },
+      { key: 'B', text: 'O CUR não contém nenhum dado de custo' },
+      { key: 'C', text: 'O CUR só funciona para contas com plano de suporte Enterprise' },
+      { key: 'D', text: 'O CUR e o Cost Explorer são exatamente a mesma ferramenta' },
+    ],
+    correct_answer: 'A',
+    explanation: 'O CUR gera relatórios detalhados e granulares (linha por linha) sobre custo e uso, exportáveis para S3 e analisáveis com ferramentas externas como Athena ou QuickSight — mais detalhado que a interface visual do Cost Explorer.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs019', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'Compute Optimizer', difficulty: 'medium',
+    question: 'O AWS Compute Optimizer usa machine learning para:',
+    alternatives: [
+      { key: 'A', text: 'Recomendar configurações de recursos (tipo de instância, tamanho) mais adequadas ao padrão real de uso, otimizando custo e performance' },
+      { key: 'B', text: 'Criptografar dados automaticamente' },
+      { key: 'C', text: 'Gerenciar identidades federadas' },
+      { key: 'D', text: 'Substituir a necessidade de qualquer monitoramento' },
+    ],
+    correct_answer: 'A',
+    explanation: 'Compute Optimizer analisa métricas de utilização histórica (via machine learning) para recomendar tipos e tamanhos de recursos mais adequados, ajudando a eliminar super ou subdimensionamento.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs020', certification: 'clf-c02', exam_domain: D, topic: 'Ferramentas de gestão de custo', aws_service: 'Cost Anomaly Detection', difficulty: 'medium',
+    question: 'O AWS Cost Anomaly Detection é útil para:',
+    alternatives: [
+      { key: 'A', text: 'Identificar automaticamente, via machine learning, gastos incomuns ou inesperados na conta, alertando antes que se tornem um problema maior' },
+      { key: 'B', text: 'Substituir a necessidade de qualquer orçamento (AWS Budgets)' },
+      { key: 'C', text: 'Gerenciar exclusivamente permissões de rede' },
+      { key: 'D', text: 'Fazer backup automático de dados' },
+    ],
+    correct_answer: 'A',
+    explanation: 'Cost Anomaly Detection usa machine learning para identificar automaticamente padrões de gasto anômalos (ex: um pico inesperado de custo), enviando alertas proativos, complementando (não substituindo) o uso de Budgets.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+
+  // --- Estrutura de billing (4) ---
+  {
+    id: 'bs021', certification: 'clf-c02', exam_domain: D, topic: 'Estrutura de billing', aws_service: 'AWS Organizations', difficulty: 'medium',
+    question: 'Em uma estrutura de consolidated billing (faturamento consolidado) com múltiplas contas, quem recebe a fatura consolidada de todas as contas-membro?',
+    alternatives: [
+      { key: 'A', text: 'Cada conta-membro recebe sua própria fatura separada, sem consolidação' },
+      { key: 'B', text: 'A conta de gerenciamento (management account) recebe uma única fatura consolidada de todas as contas' },
+      { key: 'C', text: 'A AWS escolhe aleatoriamente qual conta recebe a fatura' },
+      { key: 'D', text: 'Nenhuma conta recebe fatura em uma estrutura consolidada' },
+    ],
+    correct_answer: 'B',
+    explanation: 'Na estrutura de consolidated billing do AWS Organizations, a conta de gerenciamento recebe uma única fatura consolidada cobrindo o uso de todas as contas-membro da organização.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs022', certification: 'clf-c02', exam_domain: D, topic: 'Free Tier', aws_service: 'N/A', difficulty: 'easy',
+    question: 'O AWS Free Tier é destinado a:',
+    alternatives: [
+      { key: 'A', text: 'Permitir que novos clientes experimentem determinados serviços AWS gratuitamente, dentro de limites específicos de uso' },
+      { key: 'B', text: 'Fornecer uso ilimitado e gratuito de qualquer serviço AWS para sempre' },
+      { key: 'C', text: 'Substituir totalmente a necessidade de pagamento em contas empresariais' },
+      { key: 'D', text: 'Aplicar-se apenas a clientes com plano de suporte Enterprise' },
+    ],
+    correct_answer: 'A',
+    explanation: 'O Free Tier oferece uso gratuito limitado de determinados serviços (por 12 meses, sempre gratuito, ou por prazo determinado, dependendo do tipo de oferta), voltado principalmente para experimentação de novos clientes, não uso ilimitado.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs023', certification: 'clf-c02', exam_domain: D, topic: 'Estrutura de billing', aws_service: 'AWS Organizations', difficulty: 'medium',
+    question: 'Uma vantagem de billing (não só técnica) de usar AWS Organizations com múltiplas contas-membro, em vez de uma única conta compartilhada, é:',
+    alternatives: [
+      { key: 'A', text: 'Isolamento de custos por equipe/projeto, com uma fatura consolidada que ainda permite ver o detalhamento por conta' },
+      { key: 'B', text: 'Impossibilidade de rastrear custos individualmente' },
+      { key: 'C', text: 'Perda automática de qualquer desconto por volume' },
+      { key: 'D', text: 'Necessidade de pagar uma fatura separada para cada conta, sem consolidação' },
+    ],
+    correct_answer: 'A',
+    explanation: 'Múltiplas contas permitem isolar custos (e ambientes) por equipe, projeto ou ambiente (dev/prod), enquanto o consolidated billing ainda oferece uma visão consolidada e descontos por volume agregado — o oposto de A a D.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+  {
+    id: 'bs024', certification: 'clf-c02', exam_domain: D, topic: 'TCO Calculator', aws_service: 'N/A', difficulty: 'medium',
+    question: 'A AWS Pricing Calculator e o processo de cálculo de TCO (Total Cost of Ownership) diferem porque:',
+    alternatives: [
+      { key: 'A', text: 'O Pricing Calculator estima o custo direto de recursos AWS específicos; uma análise de TCO compara o custo total (incluindo indiretos) de manter on-premises versus migrar para a nuvem' },
+      { key: 'B', text: 'São a mesma ferramenta com nomes diferentes' },
+      { key: 'C', text: 'TCO só se aplica a ambientes 100% on-premises, nunca à nuvem' },
+      { key: 'D', text: 'O Pricing Calculator inclui automaticamente custos de energia e refrigeração de data centers' },
+    ],
+    correct_answer: 'A',
+    explanation: 'O Pricing Calculator foca em estimar custos diretos de recursos AWS planejados. Uma análise de TCO tem escopo mais amplo, comparando o custo total (direto e indireto) de diferentes cenários, como manter infraestrutura própria versus migrar para a nuvem.',
+    official_reference: 'AWS Cloud Practitioner Exam Guide – Billing, Pricing and Support', review_status: 'draft', version: 1,
+  },
+];

@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "AWS Cert Trainer",
+    "slug": "aws-cert-trainer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#0F172A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.caffeinehouse.awscerttrainer"
+    },
+    "android": {
+      "package": "com.caffeinehouse.awscerttrainer"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
